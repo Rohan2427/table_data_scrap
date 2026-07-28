@@ -1,4 +1,5 @@
-Optical Character Recognition 🖼️ ➡️ 📊
+Image Table Scraper 🖼️ ➡️ 📊
+
 A simple and effective Python script to extract tabular data from JPEG/PNG screenshots and save it into a CSV file. This tool uses OCR (Optical Character Recognition) to read the text and smartly detects table structures.
 
 🛠️ Tech Stack / Libraries Used
