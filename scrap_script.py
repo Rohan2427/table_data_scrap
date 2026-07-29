@@ -6,15 +6,13 @@ def extract_table_from_image(image_path, output_csv="extracted_data.csv"):
     print(f"Processing image: {image_path}...")
     
     try:
-        # 1. Tesseract OCR initialize karo
-        # Lang="eng" for English. Agar data Hindi me hai toh "hin" use karo
+        # 1. Tesseract OCR initialize
         ocr = TesseractOCR(n_threads=1, lang="eng")
         
-        # 2. Image load karo
+        # 2. Load Image
         img = Image(src=image_path)
         
-        # 3. Tables extract karo
-        # extract_tables() ek list return karta hai jisme table objects hote hain
+        # 3. Extract Table
         tables = img.extract_tables(ocr=ocr, borderless_tables=True)
         
         if not tables:
@@ -23,13 +21,13 @@ def extract_table_from_image(image_path, output_csv="extracted_data.csv"):
         
         print(f"Found {len(tables)} table(s) in the image.")
         
-        # 4. Har ek table ko process karo
+        # 4. process the table
         all_dfs = []
         for i, table in enumerate(tables):
-            # table.df pandas DataFrame me convert ho jata hai
+            # DataFrame convert
             df = table.df
             
-            # Empty rows/columns hata do (optional)
+            # remove empty cells (optional)
             df.dropna(how="all", inplace=True)
             
             print(f"\n--- Table {i+1} ---")
@@ -37,9 +35,9 @@ def extract_table_from_image(image_path, output_csv="extracted_data.csv"):
             
             all_dfs.append(df)
             
-        # 5. Sab tables ko ek CSV file me save karo
+        # 5. CSV file save
         if all_dfs:
-            # Agar ek se zyada tables hain, toh unhe vertically stack kar diya
+            # vertically stacking table
             final_df = pd.concat(all_dfs, ignore_index=True)
             final_df.to_csv(output_csv, index=False)
             print(f"\nSuccess! Data saved to {output_csv}")
@@ -48,7 +46,7 @@ def extract_table_from_image(image_path, output_csv="extracted_data.csv"):
         print(f"Error occurred: {e}")
 
 if __name__ == "__main__":
-    # Apne image ka correct path yahan do
+    # image path
     IMAGE_FILE = "/home/ubuntu/sampleTimeSheetSS.jpeg"
     OUTPUT_FILE = "scraped_table.csv"
     
